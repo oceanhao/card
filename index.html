@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f17">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="/shared/fonts/geist-mono.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/fonts/fonts.css">
+  <title>CARD</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#090f17;color:#e7f3ff;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+         background-image:radial-gradient(ellipse 58% 64% at 50% 43%,#101d2b 0%,#0b131e 54%,transparent 100%)}
+    main{display:flex;align-items:center;flex-direction:column;padding:28px 0 36px;gap:clamp(38px,7.6vh,82px)}
+    h1{margin:0;width:min(630px,80vw,89vh);font:700 14vw GeistMono,monospace;line-height:1}
+    canvas{width:100%;height:auto;display:block}
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:min(700px,90vw)}
+    a{font:500 14px/1 GeistMono,monospace;letter-spacing:.16em;display:flex;align-items:center;justify-content:center;
+      gap:24px;color:#e3edf7;text-decoration:none;padding:15px 23px 15px 26px;border-radius:30px;
+      border:1px solid #435060;background:linear-gradient(#ffffff08,#ffffff03);
+      transition:background .24s,border-color .24s,box-shadow .24s,color .24s}
+    a svg{width:18px;height:18px;transition:transform .26s ease}
+    a:hover,a:focus-visible{color:#fff;border-color:#9cdacc;background:#a3f4db12;box-shadow:0 0 34px #67efcd10}
+    a:hover svg,a:focus-visible svg{transform:translateX(4px)}
+    a:focus-visible{outline:2px solid #90d6ff;outline-offset:6px}
+    @media(max-width:600px){h1{width:89vw}main{gap:50px}a{font-size:13px;gap:18px;padding:13px 20px 13px 24px}}
+    @media(prefers-reduced-motion:reduce){a,a svg{transition:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1 aria-label="CARD"><canvas width="1320" height="808" role="img" aria-label="CARD">CARD</canvas></h1>
+    <nav aria-label="Benchmarks">
+      <a href="/libero">LIBERO<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </nav>
+  </main>
+  <script type="module" src="/brand.js"></script>
+</body>
+</html>
