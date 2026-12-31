@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/quickdraw/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f9f9">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob:; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Draw a cat, a face or a bicycle. See CARD finish your sketch, one stroke at a time, in your browser.">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/shared/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/fonts/fonts.css" >
+  <title>CARD / QUICKDRAW</title>
+  <style>body{margin:0;background:#f8f9f9;color:#191b1d}#boot{display:grid;place-items:center;height:94svh;font:650 18px Geist,system-ui,sans-serif}</style>
+  <script defer src="/quickdraw/policy.js" integrity="sha256-6dI/RVNAc8CRaCD4rLBGQsWUN1qQAXKoU38/U3L07b4=" crossorigin="anonymous" ></script>
+  <script type="module" crossorigin src="/quickdraw/assets/main.js"></script>
+  <link rel="stylesheet" crossorigin href="/quickdraw/assets/index.css">
+</head>
+<body>
+  <div id="boot">CARD / QUICKDRAW</div>
+  <div id="app"></div>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <noscript>Enable JavaScript to open QuickDraw.</noscript>
+</body>
+</html>

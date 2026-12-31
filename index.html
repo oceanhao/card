@@ -43,6 +43,16 @@
       main{padding:12px 0;gap:16px}
       h1{width:min(78svh,89vw)}
     }
+    @media(min-width:601px) and (max-width:974px),(min-width:500px) and (max-width:600px) and (max-height:480px){
+      nav{width:94vw;gap:1.4vw;flex-wrap:nowrap}
+      nav a{flex:1;min-width:0;font-size:clamp(10px,1.72vw,15px);letter-spacing:.1em;
+        grid-template-columns:38% 1fr 8%;padding:1vw 1.7vw 1vw 1.2vw;gap:.55vw;border-radius:2.1vw}
+    }
+    @media(max-width:600px) and (min-height:481px){
+      nav{width:min(92vw,288px)}
+      h1{width:min(89vw,58svh)}
+      main{gap:clamp(24px,5vh,52px);padding:48px 0 26px}
+    }
     @media(prefers-reduced-motion:no-preference){
       header a{transition:color .2s,background-color .2s}
       nav img,nav svg{transition:transform .26s ease}
@@ -73,6 +83,11 @@
       <a href="/humanoid">
         <img src="/humanoid/cover.webp" width="312" height="264" alt="">
         HUMANOID
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="/quickdraw">
+        <img src="/quickdraw/cover.webp" width="312" height="264" alt="">
+        QUICKDRAW
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
     </nav>
