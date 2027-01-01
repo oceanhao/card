@@ -1,6 +1,9 @@
 CARD / ANIMATED DRAWINGS
 
-Original hand-drawn character samples are created for this site.
+Milo, Star Bear, Sprout and Doodle are original illustrations.
+The six drawings in sketches.webp are from the Amateur Drawings
+dataset by Meta (MIT license below).
+https://github.com/facebookresearch/AnimatedDrawings#amateur-drawings-dataset
 
 Motion credits:
 The motion capture data referenced for action cycles was obtained from
