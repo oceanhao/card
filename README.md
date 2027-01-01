@@ -1,8 +1,11 @@
-# CARD
-
-**Code-as-Representation Distillation** · [card.fayo.ai](https://card.fayo.ai/)
-
-English · [中文](#中文)
+<div id="card" align="center">
+  <a href="https://card.fayo.ai/">
+    <img src="banner.png" alt="CARD — Code-as-Representation Distillation" width="720">
+  </a>
+  <p>
+    <a href="https://card.fayo.ai/"><b>card.fayo.ai</b></a> · English · <a href="#中文">中文</a>
+  </p>
+</div>
 
 ---
 
