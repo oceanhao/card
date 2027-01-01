@@ -13,7 +13,7 @@
   <link rel="preload" as="font" href="/shared/fonts/geist.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shared/fonts/fonts.css">
   <link rel="stylesheet" href="style.css" integrity="sha256-MjdwsF+HViG//vuZxs0Z8j2bKaQDJ5+viLCg2+Ld3o4=">
-  <script type="module" src="app.js" integrity="sha256-AsPYI5BzVpmfHw0fWtL2wxwSDGESGELz0uVEw45LLsA="></script>
+  <script type="module" src="app.js" integrity="sha256-HkJR06nf0pvraQoXVB/dBWsphAKUS12lwSX2NFwEPWY="></script>
 </head>
 <body>
   <header>
@@ -40,7 +40,7 @@
       </div>
     </section>
     <div class="workspace">
-      <section class="card" id="player" aria-label="XYZoo">
+      <section class="card" id="player" data-mode="points" aria-label="XYZoo">
         <div class="stage">
           <div class="viewport">
             <canvas id="screen" tabindex="0" aria-label="3D"></canvas>
@@ -48,8 +48,8 @@
           </div>
           <div class="toolbar">
             <div id="modes" class="float">
-              <button class="tool" data-mode="scene" aria-pressed="true"><i data-i="Box"></i><span data-zh="场景">Scene</span></button>
-              <button class="tool" data-mode="points" aria-pressed="false"><i data-i="ScatterChart"></i><span data-zh="点云">Points</span></button>
+              <button class="tool" data-mode="scene" aria-pressed="false"><i data-i="Box"></i><span data-zh="场景">Scene</span></button>
+              <button class="tool" data-mode="points" aria-pressed="true"><i data-i="ScatterChart"></i><span data-zh="点云">Points</span></button>
               <button class="tool" data-mode="depth" aria-pressed="false"><i data-i="Layers"></i><span data-zh="深度">Depth</span></button>
               <button class="tool" data-mode="photo" aria-pressed="false"><i data-i="Image"></i><span data-zh="原图">Photo</span></button>
             </div>
