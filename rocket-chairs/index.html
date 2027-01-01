@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f9f9">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+  <base href="/rocket-chairs/">
+  <title>CARD / ROCKET CHAIRS</title>
+  <meta name="description" content="Up to 16 rockets compete for landing pads in a live 3D simulation. Change the field, trace a flight and replay any round.">
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="preload" as="font" href="/shared/fonts/geist.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css" integrity="sha256-88ugxTaPT9mWWBHv/8G295J0jxSqtW3/fYKlm1LXKO4=">
+  <link rel="modulepreload" href="/inhand/mujoco.js">
+  <link rel="modulepreload" href="policy.js" integrity="sha256-soV9e/7IVYZ2AUANHPbIoo9QqvYhW04hcrsOY6xoqBQ=">
+  <script type="module" src="app.js" integrity="sha256-s7ZSPy+5pE8SNBLb+f6YCPx+e2KWmqALyxTcm+7Lkas="></script>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="CARD"><img src="/mark.svg" width="34" height="34" alt="">CARD</a>
+      <nav>
+        <button id="locale" class="btn plain"><i data-i="Globe"></i><span data-zh="EN">中文</span></button>
+        <b class="rule"></b>
+        <button id="code" class="btn"><i data-i="Braces"></i><span data-zh="查看代码">View code</span></button>
+        <button id="share" class="btn black"><i data-i="Share2"></i><span data-zh="分享">Share</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="headline">
+      <div>
+        <h1><span data-zh="火箭抢椅子">ROCKET CHAIRS</span> <em>·</em> <strong>0.8 KB</strong></h1>
+        <div class="sub"><i data-i="Cpu"></i><span data-zh="本地运行 · 实时仿真">Runs locally · Live simulation</span></div>
+      </div>
+      <div class="stats">
+        <div><b>825</b><span data-zh="策略字节数">Policy bytes</span></div>
+        <button id="rounds"><b>5,000</b><span data-zh="评测局数">Test rounds</span></button>
+        <button id="rate"><b>99.68%</b><span><span data-zh="成功率">Success rate</span><i data-i="ArrowUpRight"></i></span></button>
+      </div>
+    </section>
+    <div class="workspace">
+      <section id="player" class="card" aria-label="Rocket Chairs">
+        <div class="stage" id="stage">
+          <canvas id="screen" tabindex="0" aria-label="3D"></canvas>
+          <div id="loading" role="status"><img alt="" src="cover.webp" width="104" height="88"><span data-zh="准备起飞…">Preparing flight…</span></div>
+          <div class="seedbar float">
+            <button id="seed" aria-haspopup="dialog"><span data-zh="种子">SEED</span><b id="seedValue">#74</b><i data-i="ChevronDown"></i></button>
+            <button id="shuffle" class="btn black"><i data-i="Dices"></i><span data-zh="换一局">Shuffle</span></button>
+          </div>
+          <div class="views float">
+            <button id="paths" class="tool" aria-pressed="true"><i data-i="Route"></i></button>
+            <button id="view" class="tool" aria-pressed="false"><i data-i="Box"></i></button>
+            <button id="home" class="tool"><i data-i="Scan"></i></button>
+            <b class="rule"></b>
+            <button id="full" class="tool"><i data-i="Maximize"></i></button>
+          </div>
+          <div class="hint" id="hint"></div>
+          <div class="key" id="key"><b></b><span data-zh="预测 0.8 秒">0.8 s forecast</span><b></b><span id="keyTarget"></span></div>
+          <div id="outcome" role="status" hidden><i data-i="CircleCheck"></i><span></span></div>
+        </div>
+        <div class="strip">
+          <div class="state"><i></i><span id="status">Ready</span></div>
+          <input id="seek" type="range" min="0" max="1080" value="0" step="1" aria-label="Time">
+          <div class="clock"><output id="time">0.00</output><span> s</span></div>
+        </div>
+        <div class="controls">
+          <button class="btn primary" id="play"><i data-i="Play"></i><span data-zh="开始">Start</span></button>
+          <button class="tool" id="reset"><i data-i="RotateCcw"></i></button>
+          <button class="tool" id="step"><i data-i="StepForward"></i></button>
+          <button class="auto" id="auto" role="switch" aria-checked="true"><span data-zh="自动换局">Auto-next</span><i></i></button>
+          <label class="select speed"><select id="speed" aria-label="Speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><i data-i="ChevronDown"></i></label>
+        </div>
+      </section>
+      <aside class="card">
+        <section class="scoreboard">
+          <div class="row"><h2 data-zh="实时着陆">Live landings</h2><button class="tool help" id="rules"><i data-i="CircleHelp"></i></button></div>
+          <div class="score">
+            <div><span data-zh="已落稳">Landed</span><strong><b id="landed">0</b><em>/</em><b id="total">10</b></strong></div>
+            <div><span data-zh="飞行中">Airborne</span><strong id="air">12</strong></div>
+            <div><span data-zh="争抢中">Contested</span><strong id="contests">0</strong></div>
+          </div>
+          <div id="pads"></div>
+          <div class="caption" id="padInfo"></div>
+        </section>
+        <section class="setup">
+          <div class="row"><h2 data-zh="场景设置">Round setup</h2><button id="defaults" class="plain"><i data-i="RotateCcw"></i><span data-zh="重置">Reset</span></button></div>
+          <div class="settings">
+            <label><span data-zh="火箭">Rockets</span><span class="select"><i data-i="Rocket"></i><select id="nSelect"></select><i data-i="ChevronDown"></i></span></label>
+            <label><span data-zh="平台">Pads</span><span class="select"><i data-i="Disc3"></i><select id="pSelect"></select><i data-i="ChevronDown"></i></span></label>
+            <label class="layout"><span data-zh="布局">Layout</span><span class="select"><i data-i="LayoutGrid"></i><select id="pattern"></select><i data-i="ChevronDown"></i></span></label>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="heading">
+    <div class="row"><h3 id="heading"></h3><button id="close" class="tool"><i data-i="X"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <noscript>Enable JavaScript to run Rocket Chairs.</noscript>
+</body>
+</html>
