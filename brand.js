@@ -12,7 +12,6 @@ const blocks = [], cells = []
 function add(path, color, strength=1, size=11) {
   blocks.push({path,color:colors[color],strength,size})
 }
-// A glass planet, drawn on the same type grid as the wordmark.
 function dot(x,y,size,color,alpha=1,value=glyph()){
   cells.push({x,y,size,color,alpha,value})
 }
@@ -45,7 +44,6 @@ for(let j=-13;j<=13;j++) for(let i=-20;i<=20;i++){
   let alpha=h<0?.61+.34*t:.17+.28*t
   if(border<.28){color=hue(t*4.9+1);alpha*=.86}
   if(t>.95&&h>.05&&v<122){color='#ffecca';alpha=.94}
-  // Sunrise and a crescent in the same sky.
   const sun=Math.hypot(x+.43,y+.39)
   if(sun<.245){color=y<-.4?'#fff3a0':'#ffbb5b';alpha=.94}
   else if(sun<.31)alpha=.29
