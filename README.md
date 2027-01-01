@@ -25,6 +25,7 @@ All demos run 100% locally in the browser (`View code` inspects the distilled co
 | Demo | Essence | Core | Performance | Live |
 | :--- | :--- | :---: | :--- | :--- |
 | **XYZoo** | 3D Geometric Prior | `163.33 KB` | `153,600` pts · `~280 ms` | [card.fayo.ai/xyzoo](https://card.fayo.ai/xyzoo/) |
+| **Parking** | End-to-End RGB Visual Control | `7,896 B` | `99.82%` (558 rounds) · 4×RGB | [card.fayo.ai/parking](https://card.fayo.ai/parking/) |
 | **LIBERO** | Long-Horizon Manipulation | `2,964 B` | `97.10%` (40×50) · `< 0.1 ms`/step | [card.fayo.ai/libero](https://card.fayo.ai/libero/) |
 | **Humanoid** | High-DoF Whole-Body Dynamics | `991 B` | `9,027` / `9,182` mean return | [card.fayo.ai/humanoid](https://card.fayo.ai/humanoid/) |
 | **QuickDraw** | Sequential Generative Modeling | `4,096 B` | `80.06%` (7,500 sketches) | [card.fayo.ai/quickdraw](https://card.fayo.ai/quickdraw/) |
@@ -58,6 +59,7 @@ All demos run 100% locally in the browser (`View code` inspects the distilled co
 | 项目 | 本质问题 | 核心体积 | 实测性能 | 在线体验 |
 | :--- | :--- | :---: | :--- | :--- |
 | **XYZoo** | 三维几何先验 | `163.33 KB` | `153,600` 点 · `~280 ms` | [card.fayo.ai/xyzoo](https://card.fayo.ai/xyzoo/) |
+| **Parking** | 端到端 RGB 视觉控制 | `7,896 B` | `99.82%` (558 局) · 4×RGB | [card.fayo.ai/parking](https://card.fayo.ai/parking/) |
 | **LIBERO** | 长程具身操作 | `2,964 B` | `97.10%` (40×50) · `< 0.1 ms`/步 | [card.fayo.ai/libero](https://card.fayo.ai/libero/) |
 | **Humanoid** | 高维全身动力学 | `991 B` | `9,027` / `9,182` 平均回报 | [card.fayo.ai/humanoid](https://card.fayo.ai/humanoid/) |
 | **QuickDraw** | 序列生成建模 | `4,096 B` | `80.06%` (7,500 张草图) | [card.fayo.ai/quickdraw](https://card.fayo.ai/quickdraw/) |
