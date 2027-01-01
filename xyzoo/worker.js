@@ -1,0 +1,1 @@
+(()=>{importScripts("./xyzoo.js");self.onmessage=({data:{id:f,rgba:s,w:r,h:t}})=>{try{let n=performance.now(),{xyz:e,f:o}=self.card(s,r,t),c=performance.now()-n;if(e.length!==3*r*t||!e.every(Number.isFinite)||!(o>0&&isFinite(o)))throw Error();self.postMessage({id:f,w:r,h:t,f:o,xyz:e,rgba:s,ms:c},[s.buffer,e.buffer])}catch{self.postMessage({id:f,error:!0})}};})();
