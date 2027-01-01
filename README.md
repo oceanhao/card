@@ -1,12 +1,12 @@
 # CARD
 
-**Code-as-Representation** · [card.fayo.ai](https://card.fayo.ai/)
+**Code-as-Representation Distillation** · [card.fayo.ai](https://card.fayo.ai/)
 
 English · [中文](#中文)
 
 ---
 
-**CARD** treats executable code and neural networks as equivalent representations of functions.
+**CARD** (**C**ode-**a**s-**R**epresentation **D**istillation) treats executable code and neural networks as equivalent representations of functions.
 
 - **Code ≠ Rules** — We do not hand-craft rules or symbolic heuristics. We fit and distill the learned structure of neural networks into code, then iteratively compress the code structure itself.
 - **Distilling the Products of Intelligence** — Compact code does not replace foundation models; it crystallizes their output. Fitting fidelity and compression depth are bounded directly by the intelligence ceiling of foundation models—high-ceiling general intelligence remains the ultimate engine.
@@ -39,7 +39,7 @@ All demos run 100% locally in the browser (`View code` inspects the distilled co
 
 [English](#card) · 中文
 
-**CARD（Code-as-Representation）** 将可执行代码与神经网络等价地视为函数表征。
+**CARD（Code-as-Representation Distillation）** 将可执行代码与神经网络等价地视为函数表征。
 
 - **Code ≠ Rules** — 不写人工规则，不建启发式系统；用代码拟合并蒸馏神经网络习得的结构，再持续压缩代码结构本身。
 - **蒸馏“智能的产物”** — 极简代码不是对大模型的替代，而是智能结晶出的产物。拟合精度与压缩极限直接取决于背后的智能高度——基础模型高上限的智能，永远是决定一切的根基。
