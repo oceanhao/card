@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/animated-drawings/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f9f9">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob:; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Draw a figure or upload a sketch and watch it wave, run, dance and jump right in your browser.">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/shared/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/fonts/fonts.css" >
+  <title>CARD / ANIMATED DRAWINGS</title>
+  <style>body{margin:0;background:#f8f9f9;color:#191b1d}#boot{display:grid;place-items:center;height:94svh;font:650 18px Geist,system-ui,sans-serif}</style>
+  <script defer src="/animated-drawings/card.js" integrity="sha256-Ccl2TQAb8uj/12mIt5Uj1C2d9kJD+bZjfFnjoWTwExA=" crossorigin="anonymous" ></script>
+  <script type="module" crossorigin src="/animated-drawings/assets/main.js"></script>
+  <link rel="stylesheet" crossorigin href="/animated-drawings/assets/index.css">
+</head>
+<body>
+  <div id="boot">CARD / ANIMATED DRAWINGS</div>
+  <div id="app"></div>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <noscript>Enable JavaScript to open Animated Drawings.</noscript>
+</body>
+</html>

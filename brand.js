@@ -1,4 +1,4 @@
-const canvas = document.querySelector('canvas')
+const canvas = document.querySelector('h1 canvas')
 const ink = canvas.getContext('2d')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const width = 660, height = 404
