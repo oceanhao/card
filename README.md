@@ -8,7 +8,7 @@ English · [中文](#中文)
 
 **CARD** (**C**ode-**a**s-**R**epresentation **D**istillation) treats executable code and neural networks as equivalent representations of functions.
 
-- **Code ≠ Rules** — We do not hand-craft rules or symbolic heuristics. We fit and distill the learned structure of neural networks into code, then iteratively compress the code structure itself.
+- **Code as Representation** — We fit and distill the representations learned by neural networks into executable code, then iteratively compress the code structure itself.
 - **Distilling the Products of Intelligence** — Compact code does not replace foundation models; it crystallizes their output. Fitting fidelity and compression depth are bounded directly by the intelligence ceiling of foundation models—high-ceiling general intelligence remains the ultimate engine.
 - **Extreme Compression, Ultra-Real-Time** — Collapsing dense weights into byte- and kilobyte-scale native code yields microsecond-to-millisecond deterministic execution, built for high-frequency embodied control and on-device spatial intelligence.
 
@@ -42,7 +42,7 @@ All demos run 100% locally in the browser (`View code` inspects the distilled co
 
 **CARD（Code-as-Representation Distillation）** 将可执行代码与神经网络等价地视为函数表征。
 
-- **Code ≠ Rules** — 不写人工规则，不建启发式系统；用代码拟合并蒸馏神经网络习得的结构，再持续压缩代码结构本身。
+- **代码即表征** — 用代码拟合并蒸馏神经网络习得的表征，再持续压缩代码结构本身。
 - **蒸馏“智能的产物”** — 极简代码不是对大模型的替代，而是智能结晶出的产物。拟合精度与压缩极限直接取决于背后的智能高度——基础模型高上限的智能，永远是决定一切的根基。
 - **极致压缩与超高实时性** — 将稠密权重压缩为字节至 KB 级原生代码，实现微秒至毫秒级确定性执行，契合具身高频控制与端侧空间智能等超高实时场景。
 
