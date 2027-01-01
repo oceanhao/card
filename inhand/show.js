@@ -3,7 +3,7 @@ const stage = root.querySelector('.stage')
 const canvas = stage.querySelector('canvas')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const names = ['Tetra', 'Halo', 'Chip', 'Amanita', 'Arcade', 'Baton', 'Hi-Five', 'Marker', 'Puff', 'Dice', 'Hoops', 'Axle']
-const interval = 7600, duration = 560
+const interval = 3800, duration = 560
 let paused = reduce.matches || !!navigator.connection?.saveData
 let visible = false, running, loading, pointer
 let yaw = 0, pitch = 0
