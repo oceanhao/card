@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f9">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<base href="/image-lab/">
+<title>Image Lab · Pure-code diffusion · CARD</title>
+<meta name="description" content="Run a diffusion model in your browser with pure-code inference and no neural networks. Explore 16 subjects and share 512 × 512 images.">
+<link rel="canonical" href="https://card.fayo.ai/image-lab/">
+<meta property="og:title" content="Image Lab · Pure-code diffusion · CARD">
+<meta property="og:description" content="Diffusion model · Pure-code inference · No neural networks. Generate and share a 512 × 512 image in your browser.">
+<meta property="og:image" content="https://card.fayo.ai/image-lab/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/shared/fonts/geist.woff2">
+<link rel="preload" as="image" href="subjects.webp">
+<link rel="stylesheet" href="/shared/fonts/fonts.css">
+<link rel="stylesheet" href="style.css" integrity="sha256-vJAlhXv9v09tQKx0jYmJINRL5+tA1BTik+IGGMemdpw=">
+<script type="module" src="app.js" integrity="sha256-y1SxvwvJiiqgiWc/cuysGMPHc0PC9d82jUpy1AkVGgY="></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="/" aria-label="CARD"><img src="/mark.svg" width="34" height="34" alt="">CARD</a>
+    <nav>
+      <button id="locale" class="btn plain"><i data-icon="Globe"></i><span data-zh="EN">中文</span></button>
+      <b class="rule"></b>
+      <button class="btn" id="code"><i data-icon="Braces"></i><span data-zh="查看代码">View code</span></button>
+      <button class="btn black" id="share" disabled><i data-icon="Share2"></i><span data-zh="分享">Share</span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="headline">
+    <div>
+      <h1>Image Lab <em>·</em> <strong id="footprint">31.18 MB</strong></h1>
+      <div class="sub"><i data-icon="Cpu"></i><b data-zh="扩散模型">Diffusion model</b><span data-zh="· 纯代码推理 · 无神经网络">· Pure-code inference · No neural networks</span></div>
+    </div>
+    <div class="stats">
+      <div><b>16</b><span data-zh="图像类别">Subjects</span></div>
+      <div><b id="dim">512<small> × </small>512</b><span data-zh="增强输出">Enhanced output</span></div>
+      <div><b><span id="time">–</span><small> ms</small></b><span data-zh="生成耗时">Generation time</span></div>
+    </div>
+  </section>
+  <div class="workspace">
+    <section id="viewer" class="panel">
+      <canvas id="ambient" width="32" height="32" aria-hidden="true"></canvas>
+      <canvas id="photo" width="512" height="512" role="img"></canvas>
+      <div class="tools">
+        <span class="float seed"><span data-zh="种子">SEED</span><span id="seed"></span></span>
+        <div class="float">
+          <button class="tool" id="save" disabled><i data-icon="Download"></i></button>
+          <b class="rule"></b><button class="tool" id="full"><i data-icon="Maximize"></i></button>
+        </div>
+      </div>
+      <button class="arrow" id="prev"><i data-icon="ChevronLeft"></i></button>
+      <button class="arrow" id="next"><i data-icon="ChevronRight"></i></button>
+      <div id="busy" role="status"><i></i><span data-zh="正在生成">Generating</span></div>
+      <div id="error" role="alert" hidden><span data-zh="加载失败">Couldn’t load</span><button id="retry" data-zh="重试">Retry</button></div>
+    </section>
+    <aside class="panel editor">
+      <div class="heading">
+        <h2 data-zh="选择主体">Subject</h2>
+        <span id="subject" aria-live="polite"></span>
+      </div>
+      <div id="grid"></div>
+      <div class="actions">
+        <button class="btn orange" id="generate"><i data-icon="Sparkles"></i><span data-zh="生成新图">Generate</span></button>
+        <button class="btn" id="shuffle"><i data-icon="Shuffle"></i><span data-zh="随机组合">Surprise me</span></button>
+      </div>
+    </aside>
+    <section class="panel film" aria-labelledby="motion">
+      <div class="player">
+        <button class="preview" id="play" disabled><i data-icon="Play"></i></button>
+        <h2 id="motion" data-zh="生成过程">Generation</h2>
+      </div>
+      <div id="stages"></div>
+    </section>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="heading">
+  <div class="heading"><h3 id="heading"></h3><button class="tool" id="close"><i data-icon="X"></i></button></div>
+  <section id="sharePane" hidden>
+    <canvas id="poster" width="1200" height="630" role="img"></canvas>
+    <div class="copyrow"><input id="link" readonly><button id="copyLink" class="btn black"><i data-icon="Copy"></i><span data-zh="复制链接">Copy link</span></button></div>
+    <div class="dialog-actions"><button id="saveCard" class="btn"><i data-icon="Download"></i><span data-zh="保存分享图">Save card</span></button><button id="native" class="btn" hidden><i data-icon="Share2"></i><span data-zh="分享">Share</span></button></div>
+  </section>
+  <section id="sourcePane" hidden>
+    <div class="sizes"><span data-zh="生成引擎">Engine (Wasm)</span><b>141,849 B</b><span data-zh="运行脚本">Runtime (JS)</span><b>5,974 B</b><span data-zh="图像与数据">Images &amp; data</span><b>31,034,575 B</b><span data-zh="合计">Total</span><b>31,182,398 B</b></div>
+    <div class="codebar"><b>generator.js</b><button id="copyCode" class="tool"><i data-icon="Copy"></i></button></div>
+    <pre tabindex="0"><code id="program"></code></pre>
+    <div class="dialog-actions file-links"><a href="NOTICE.txt" target="_blank" rel="noopener" data-zh="许可">Licenses</a><a class="btn" download href="generator.js"><i data-icon="Download"></i>generator.js</a>
+    <a class="btn" download href="core.wasm"><i data-icon="Download"></i>core.wasm</a></div>
+  </section>
+  <div id="message" role="status" hidden></div>
+</dialog>
+<noscript>Enable JavaScript to run Image Lab.</noscript>
+</body>
+</html>

@@ -148,6 +148,17 @@
       nav svg{display:none}
     }
     @media(max-width:340px){.sub{white-space:normal}}
+    nav a:last-child:nth-child(3n+1){grid-column:2}
+    @media(min-width:661px) and (min-height:521px){
+      main{gap:clamp(12px,3.2svh,34px);padding:42px 0 22px}
+      .hero{width:min(1040px,94vw,111svh)}
+      nav{gap:clamp(7px,1.32svh,14px)}
+      nav a{grid-template-columns:min(26%,7.4svh) minmax(0,1fr) 16px;padding-block:clamp(5px,.86svh,10px)}
+    }
+    @media(min-width:661px) and (min-height:521px) and (max-height:720px){
+      main{padding:25px 0 16px;gap:2.5svh}
+      .hero{width:min(94vw,103svh)}
+    }
   </style>
 </head>
 <body>
@@ -218,6 +229,11 @@
       <a href="/rocket-chairs">
         <img src="/rocket-chairs/cover.webp" width="312" height="264" alt="">
         ROCKET CHAIRS
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="/image-lab">
+        <img src="/image-lab/cover.webp" width="312" height="264" alt="">
+        IMAGE LAB
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
     </nav>
