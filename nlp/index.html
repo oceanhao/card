@@ -13,7 +13,7 @@
   <link rel="preload" as="font" href="/shared/fonts/geist.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shared/fonts/fonts.css">
   <link rel="stylesheet" href="style.css" integrity="sha256-ev8Y+vxsLzOLhKZCb6vqSfxNbPuMUqO+qFWgZ1iwhr8=">
-  <script type="module" src="app.js" integrity="sha256-s6+z7ysaM9tfXc2paHHgx1FJGcT1juwq9s8xsVGZ2Js="></script>
+  <script type="module" src="app.js" integrity="sha256-gszF4PE7P+/LAE0qHiubo08hlXUwVOk0GUhxKPPwisc="></script>
 </head>
 <body>
   <header>
@@ -48,19 +48,18 @@
         <div class="chatHead">
           <div class="chatTitle">
             <h2 data-t="dialogue">Dialogue</h2>
-            <span class="badge"><i aria-hidden="true"></i><span data-t="statelessBadge">Stateless · 39.2M 3/4-bit</span></span>
           </div>
           <button id="clear" class="btn plain" type="button" data-tip="newChat"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-t="newChat">New chat</span></button>
         </div>
         <div id="thread" class="thread" aria-live="polite">
           <div id="empty" class="empty">
-            <h3 id="welcomeTitle" data-t="welcomeTitle">Local stateless dialogue</h3>
-            <p id="welcomeLead" data-t="welcomeLead">English and Chinese · Runs locally in your browser</p>
+            <h3 id="welcomeTitle" data-t="welcomeTitle">Start a chat</h3>
+            <p id="welcomeLead" data-t="welcomeLead">English &amp; Chinese</p>
             <div id="chips" class="chips"></div>
           </div>
         </div>
         <div class="compose">
-          <textarea id="ask" rows="1" maxlength="4096" autocomplete="off" placeholder="Message NLP Preview…" disabled></textarea>
+          <textarea id="ask" rows="1" maxlength="4096" autocomplete="off" placeholder="Message…" disabled></textarea>
           <button id="send" class="btn primary" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span data-t="send">Send</span></button>
         </div>
       </section>
