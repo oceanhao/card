@@ -111,7 +111,7 @@ export function mountShareApps(host, opts = {}) {
       const text = getText();
       const enc = encodeURIComponent;
       if (id === "wechat") {
-        if (await runNative(true)) return;
+        if (await runNative(false)) return;
         const ok = await copyText(url, host);
         notify(ok ? "已复制链接，打开微信粘贴发送" : "请手动复制上方链接并在微信粘贴发送");
         return;
