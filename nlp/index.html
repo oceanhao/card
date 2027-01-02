@@ -2,19 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
   <meta name="theme-color" content="#f8f9f9">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
   <base href="/nlp/">
   <title>CARD / NLP Preview</title>
-  <meta name="description" content="Local browser NLP preview running a standalone 19.34 MB JavaScript engine with stateless single-turn dialogue.">
+  <meta name="description" content="English and Chinese single-turn chat running locally in your browser.">
+  <meta property="og:title" content="CARD / NLP Preview">
+  <meta property="og:description" content="English and Chinese · Runs locally in your browser">
+  <meta property="og:image" content="https://card.fayo.ai/nlp/cover.webp">
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
   <link rel="preload" as="font" href="/shared/fonts/geist.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/shared/fonts/fonts.css">
   <link rel="stylesheet" href="/shared/share.css">
-  <link rel="stylesheet" href="style.css" integrity="sha256-ev8Y+vxsLzOLhKZCb6vqSfxNbPuMUqO+qFWgZ1iwhr8=">
-  <script type="module" src="app.js" integrity="sha256-8g3GwPrZlvH2MNGz7aSQDjchJhCn2mySizVnRdLOtF4="></script>
+  <link rel="stylesheet" href="style.css?v=dae4d973deb6" integrity="sha256-2uTZc962oAwzahrDF9eo9ydGW33jex1PQ5Vu1Hz2JFk=">
+  <script type="module" src="app.js?v=630fe1a40ca9" integrity="sha256-Yw/hpAypKFreV/XrN0APOjwiX1eYjKxNC3uco0SQv7w="></script>
 </head>
 <body>
   <header>
@@ -22,7 +25,7 @@
       <a class="brand" href="/" aria-label="CARD"><img src="/mark.svg" width="34" height="34" alt="">CARD</a>
       <nav>
         <button class="btn plain" id="locale" type="button" data-tip="langTip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>中文</span></button>
-        <button class="btn plain" id="inspToggle" type="button" aria-pressed="false" data-tip="insp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg><span data-t="insp">Inspector</span></button>
+        <button class="btn plain" id="inspToggle" type="button" aria-haspopup="dialog" data-tip="insp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg><span data-t="insp">Inspector</span></button>
         <b class="rule"></b>
         <button class="btn" id="code" type="button" data-tip="code"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg><span data-t="code">View code</span></button>
         <button class="btn black" id="share" type="button" data-tip="share"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg><span data-t="share">Share</span></button>
@@ -33,49 +36,38 @@
     <section class="headline">
       <div>
         <div class="titleRow">
-          <h1><span>NLP</span> <em>·</em> <strong id="sizeLabel">19.34 MB</strong></h1>
-          <span class="previewWrap"><span class="previewTag" data-t="preview">Preview</span><button id="previewInfo" class="infoBtn" type="button" aria-haspopup="dialog" data-tip="previewInfoTitle" title="About Preview" aria-label="About Preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></span>
+          <h1><span>NLP</span> <em>·</em> <strong id="sizeLabel">33.49 MB</strong></h1>
+          <button class="version" id="previewInfo" type="button" data-tip="about" aria-haspopup="dialog"><span data-t="badge">Preview</span></button>
         </div>
-        <div class="sub"><i id="statusDot" class="dot loading" aria-hidden="true"></i><span id="subText">Loading local engine…</span></div>
+        <div class="sub" role="status"><i id="statusDot" class="dot loading"></i><span id="subText">Loading…</span><button id="retry" type="button" data-t="retry" hidden>Retry</button></div>
       </div>
       <div class="stats">
-        <div><b id="coreBytes">19,343,309</b><span data-t="bytesLbl">File bytes</span></div>
-        <div><b id="tokVal">—</b><span data-t="tokLbl">Output tokens</span></div>
-        <div><b id="spdVal">—</b><span data-t="spdLbl">Throughput</span></div>
+        <div><b id="accel">—</b><span data-t="runtime">Runtime</span></div>
+        <div><b id="tokVal">0</b><span data-t="tokens">Output tokens</span></div>
+        <div><b id="spdVal">—</b><span data-t="speed">Tokens / sec</span></div>
       </div>
     </section>
-    <div id="workspace" class="workspace">
-      <section class="card chat" aria-label="NLP Preview">
-        <div class="chatHead">
-          <div class="chatTitle">
-            <h2 data-t="dialogue">Dialogue</h2>
-          </div>
-          <button id="clear" class="btn plain" type="button" data-tip="newChat"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-t="newChat">New chat</span></button>
+    <section class="card chat" aria-label="NLP Preview">
+      <div class="chatHead">
+        <h2 data-t="dialogue">Chat</h2>
+        <button id="clear" class="btn plain" type="button" data-tip="clear"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg><span data-t="clear">New chat</span></button>
+      </div>
+      <div id="thread" class="thread">
+        <div id="empty" class="empty">
+          <img class="emblem" src="cover.webp" width="96" height="81" alt="">
+          <h3 data-t="welcome">What’s on your mind?</h3>
+          <p data-t="lead">English &amp; Chinese · One question at a time</p>
+          <div id="chips" class="chips"></div>
         </div>
-        <div id="thread" class="thread" aria-live="polite">
-          <div id="empty" class="empty">
-            <h3 id="welcomeTitle" data-t="welcomeTitle">Start a chat</h3>
-            <p id="welcomeLead" data-t="welcomeLead">English &amp; Chinese</p>
-            <div id="chips" class="chips"></div>
-          </div>
+        <div id="turns" role="log" aria-live="polite"></div>
+      </div>
+      <div class="compose">
+        <div class="entry">
+          <textarea id="ask" rows="1" maxlength="4096" autocomplete="off" placeholder="Ask a question…" enterkeyhint="send"></textarea>
+          <button id="send" class="btn primary" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
         </div>
-        <div class="compose">
-          <textarea id="ask" rows="1" maxlength="4096" autocomplete="off" placeholder="Message…" disabled></textarea>
-          <button id="send" class="btn primary" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span data-t="send">Send</span></button>
-        </div>
-      </section>
-      <aside id="inspPanel" class="card" hidden>
-        <div class="row"><h2 data-t="insp">Inspector</h2></div>
-        <section class="inspSec">
-          <p class="lbl" data-t="stateHdr">State</p>
-          <pre id="stateBox" class="kv">{}</pre>
-        </section>
-        <section class="inspSec">
-          <p class="lbl" data-t="traceHdr">Last trace</p>
-          <pre id="traceBox" class="kv">{}</pre>
-        </section>
-      </aside>
-    </div>
+      </div>
+    </section>
   </main>
   <dialog id="modal" aria-labelledby="dialogTitle">
     <div class="row"><h3 id="dialogTitle"></h3><button id="close" class="tool" type="button" data-tip="close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
